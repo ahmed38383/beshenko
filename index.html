@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بيشنكو | منصة ربط مرضى الحالات التدريبية بطلاب الكليات الطبية</title>
+  <meta name="description" content="بيشنكو منصة عربية لربط مرضى الحالات التدريبية بطلاب الكليات الطبية والأسنان والتمريض مع حماية خصوصية المريض وإتاحة خيارات رعاية وظهور مميز." />
+  <meta name="keywords" content="بيشنكو, حالات تدريبية, طلاب أسنان, كليات الطب, حجز حالات مجانية, Beshenko" />
+  <meta name="theme-color" content="#0f766e" />
+  <style>
+    :root {
+      --bg: #f4f7f7;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --gold: #d97706;
+      --gold-bg: #fffbeb;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      padding: 20px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; }
+    .top-bar { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; }
+    h1 { margin: 0; font-size: 1.6rem; }
+    .subtitle { margin: 4px 0 0; opacity: 0.92; font-size: 0.95rem; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab-btn {
+      border: 1px solid rgba(255,255,255,0.35);
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .tab-btn.active { background: #fff; color: var(--primary-dark); }
+    main { padding: 20px 16px 48px; }
+    .sponsor-banner {
+      background: var(--gold-bg);
+      border: 1px solid #fcd34d;
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .pill {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      font: inherit;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .card.featured {
+      border: 2px solid var(--gold);
+      background: linear-gradient(180deg, #fffdf5 0%, #ffffff 45%);
+    }
+    .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .meta { color: var(--muted); font-size: 0.9rem; margin: 8px 0 12px; }
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: 0;
+      padding: 10px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      width: 100%;
+    }
+    .btn:hover { background: var(--primary-dark); }
+    .section { display: none; }
+    .section.active { display: block; }
+    .booking-item {
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.92rem;
+    }
+    .privacy-note {
+      margin-top: 22px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap top-bar">
+      <div>
+        <h1>بيشنكو</h1>
+        <p class="subtitle">ربط مرضى الحالات التدريبية بطلاب الكليات الطبية — حماية كاملة لخصوصية المريض</p>
+      </div>
+      <nav class="tabs" aria-label="أقسام التطبيق">
+        <button class="tab-btn active" data-tab="search">البحث والحجز</button>
+        <button class="tab-btn" data-tab="student">بوابة الطالب</button>
+        <button class="tab-btn" data-tab="bookings">الحجوزات (<span id="bookingCount">0</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="sponsor-banner">
+      <div>
+        <span class="pill">إعلان / راعي</span>
+        <strong>متجر مستلزمات الأسنان والطب:</strong> خصم خاص لطلاب الكليات الطبية عند إبراز كارنيه الجامعة.
+      </div>
+      <small style="color:#78350f;">مساحة رعاية قابلة للتحديث</small>
+    </div>
+
+    <section id="search" class="section active">
+      <div class="controls">
+        <input id="queryInput" type="search" placeholder="ابحث بالتخصص أو الجامعة أو المدينة..." />
+        <select id="specialtyFilter">
+          <option value="">كل التخصصات</option>
+          <option value="علاج تحفظي">علاج تحفظي</option>
+          <option value="تركيبات أسنان">تركيبات أسنان</option>
+          <option value="خلع وتقويم">خلع وتقويم</option>
+          <option value="تمريض وتأهيل">تمريض وتأهيل</option>
+        </select>
+      </div>
+      <div id="studentsGrid" class="grid"></div>
+    </section>
+
+    <section id="student" class="section">
+      <div class="grid">
+        <form id="studentForm" class="card">
+          <h2 style="margin-top:0;">إضافة ملف طالب (تجريبي)</h2>
+          <label>الاسم أو اللقب التدريبي
+            <input id="stName" required placeholder="مثال: د. كريم حسن" />
+          </label>
+          <label style="display:block;margin-top:10px;">الكلية / الجامعة
+            <input id="stUni" required placeholder="مثال: طب الأسنان - جامعة المنصورة" />
+          </label>
+          <label style="display:block;margin-top:10px;">التخصص المطلوب
+            <select id="stSpec">
+              <option value="علاج تحفظي">علاج تحفظي</option>
+              <option value="تركيبات أسنان">تركيبات أسنان</option>
+              <option value="خلع وتقويم">خلع وتقويم</option>
+              <option value="تمريض وتأهيل">تمريض وتأهيل</option>
+            </select>
+          </label>
+          <button class="btn" type="submit" style="margin-top:14px;">نشر الحالة في القائمة</button>
+        </form>
+
+        <div class="card featured">
+          <span class="pill">باقة اختيارية</span>
+          <h2 style="margin:8px 0 6px;">الظهور المميز (Featured)</h2>
+          <p class="meta">للطالب المستعجل على تجميع الحالات: أولوية الظهور أعلى نتائج البحث + شارة مميز.</p>
+          <ul style="padding-right:18px;margin:0 0 14px;color:var(--muted);">
+            <li>إطار ذهبي وشارة «مميز»</li>
+            <li>زيادة وضوح الحالة في الكلية</li>
+            <li>لا يؤثر على مجانية الحجز للمريض</li>
+          </ul>
+          <button class="btn" type="button" id="toggleDemoFeatured">تفعيل معاينة الظهور المميز</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="bookings" class="section">
+      <div class="card">
+        <h2 style="margin-top:0;">سجل الحجوزات والرسائل الثابتة</h2>
+        <div id="bookingsList"></div>
+      </div>
+    </section>
+
+    <p class="privacy-note">
+      خصوصية المريض أولاً: يظهر الاسم الأول فقط في الحجز، ولا تُعرض صور شخصية للمرضى. التطبيق لأغراض التنسيق التدريبي ولا يغني عن الاستشارة الطبية المباشرة.
+    </p>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "beshenko_demo_v1";
+    const defaultData = {
+      students: [
+        { id: 1, name: "د. سارة محمود", uni: "طب الأسنان - جامعة القاهرة", spec: "علاج تحفظي", featured: true, verified: true },
+        { id: 2, name: "د. عمر خالد", uni: "طب الأسنان - جامعة عين شمس", spec: "تركيبات أسنان", featured: false, verified: true },
+        { id: 3, name: "مريم أشرف", uni: "التمريض - جامعة الإسكندرية", spec: "تمريض وتأهيل", featured: false, verified: true }
+      ],
+      bookings: []
+    };
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : structuredClone(defaultData);
+      } catch {
+        return structuredClone(defaultData);
+      }
+    }
+
+    let state = loadData();
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      document.getElementById("bookingCount").textContent = state.bookings.length;
+    }
+
+    function renderStudents() {
+      const q = document.getElementById("queryInput").value.trim().toLowerCase();
+      const spec = document.getElementById("specialtyFilter").value;
+      const list = [...state.students]
+        .sort((a, b) => Number(b.featured) - Number(a.featured))
+        .filter(s => {
+          const matchesSpec = !spec || s.spec === spec;
+          const matchesQ = !q || `${s.name} ${s.uni} ${s.spec}`.toLowerCase().includes(q);
+          return matchesSpec && matchesQ;
+        });
+
+      const grid = document.getElementById("studentsGrid");
+      if (!list.length) {
+        grid.innerHTML = '<div class="card">لا توجد نتائج مطابقة حالياً.</div>';
+        return;
+      }
+      grid.innerHTML = list.map(s => `
+        <article class="card ${s.featured ? "featured" : ""}">
+          <div class="card-head">
+            <div>
+              <strong>${s.name}</strong>
+              <div class="meta" style="margin:2px 0 0;">${s.uni}</div>
+            </div>
+            ${s.featured ? '<span class="pill">مميز</span>' : '<span class="pill" style="background:#f1f5f9;color:#334155;border-color:#cbd5e1;">موثق</span>'}
+          </div>
+          <p class="meta">التخصص: <strong>${s.spec}</strong></p>
+          <button class="btn" onclick="bookCase(${s.id})">حجز موعد تدريبي (الاسم الأول فقط)</button>
+        </article>
+      `).join("");
+    }
+
+    window.bookCase = function(studentId) {
+      const student = state.students.find(s => s.id === studentId);
+      if (!student) return;
+      const firstName = prompt("اكتب الاسم الأول للمريض فقط (بدون صورة أو بيانات حساسة):");
+      if (!firstName || !firstName.trim()) return;
+      const msg = prompt("اختر رسالة ثابتة: (مثال: جاهز للكشف صباحاً / أحتاج استفسار عن المواعيد)") || "جاهز للكشف صباحاً";
+      state.bookings.unshift({
+        patientFirstName: firstName.trim().split(/\s+/)[0],
+        studentName: student.name,
+        spec: student.spec,
+        msg,
+        time: new Date().toLocaleString("ar-EG")
+      });
+      saveData();
+      renderBookings();
+      alert("تم تسجيل طلب الحجز التجريبي بنجاح.");
+    };
+
+    function renderBookings() {
+      const box = document.getElementById("bookingsList");
+      if (!state.bookings.length) {
+        box.innerHTML = '<p class="meta">لا توجد حجوزات مسجلة بعد.</p>';
+        return;
+      }
+      box.innerHTML = state.bookings.map(b => `
+        <div class="booking-item">
+          <div>
+            <strong>المريض: ${b.patientFirstName}</strong> ← ${b.studentName} (${b.spec})
+            <div class="meta" style="margin:2px 0 0;">الرسالة: ${b.msg}</div>
+          </div>
+          <small style="color:var(--muted);">${b.time}</small>
+        </div>
+      `).join("");
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    document.getElementById("queryInput").addEventListener("input", renderStudents);
+    document.getElementById("specialtyFilter").addEventListener("change", renderStudents);
+
+    document.getElementById("studentForm").addEventListener("submit", e => {
+      e.preventDefault();
+      state.students.unshift({
+        id: Date.now(),
+        name: document.getElementById("stName").value.trim(),
+        uni: document.getElementById("stUni").value.trim(),
+        spec: document.getElementById("stSpec").value,
+        featured: false,
+        verified: true
+      });
+      saveData();
+      renderStudents();
+      e.target.reset();
+      document.querySelector('[data-tab="search"]').click();
+    });
+
+    document.getElementById("toggleDemoFeatured").addEventListener("click", () => {
+      if (state.students[0]) {
+        state.students[0].featured = !state.students[0].featured;
+        saveData();
+        renderStudents();
+        document.querySelector('[data-tab="search"]').click();
+      }
+    });
+
+    saveData();
+    renderStudents();
+    renderBookings();
+  </script>
+</body>
+</html>
